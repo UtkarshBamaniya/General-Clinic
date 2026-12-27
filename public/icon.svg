@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Alder House Clinic">
+  <rect width="64" height="64" rx="15" fill="#0e2a47"/>
+  <path d="M21 49V31a11 11 0 0 1 22 0v18h-7V31.5a4 4 0 0 0-8 0V49z" fill="#f8f5ee"/>
+  <circle cx="32" cy="49" r="2.5" fill="#9ad3c8"/>
+</svg>

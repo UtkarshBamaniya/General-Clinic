@@ -1,0 +1,13 @@
+{
+  "hero-doctor": [480, 768, 1024, 1344],
+  "doctor-profile": [480, 768, 1024, 1344],
+  "doctor-consult": [480, 768, 1024, 1344],
+  "facility-lounge": [480, 768, 1024, 1344],
+  "facility-consult-room": [480, 768, 1024, 1344],
+  "gallery-exterior": [480, 768, 1024, 1344],
+  "gallery-reception": [480, 768, 1024, 1344],
+  "gallery-detail": [480, 768, 1024, 1344],
+  "gallery-treatment": [480, 768, 1024, 1344],
+  "gallery-corridor": [480, 768, 1024, 1344],
+  "gallery-diagnostics": [480, 768, 1024, 1344]
+}
