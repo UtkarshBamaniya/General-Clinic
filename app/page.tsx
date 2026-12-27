@@ -11,7 +11,7 @@ import { Services } from '@/components/sections/services'
 import { Testimonials } from '@/components/sections/testimonials'
 import { TrustStrip } from '@/components/sections/trust-strip'
 import { WhyClinic } from '@/components/sections/why-clinic'
-import { clinic } from '@/config/clinic'
+import { clinic, getDaySessions } from '@/config/clinic'
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -33,12 +33,14 @@ const structuredData = {
   },
   openingHoursSpecification: clinic.timings
     .filter((day) => !day.closed)
-    .map((day) => ({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: `https://schema.org/${day.label}`,
-      opens: day.opens,
-      closes: day.closes,
-    })),
+    .flatMap((day) =>
+      getDaySessions(day).map((session) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: `https://schema.org/${day.label}`,
+        opens: session.opens,
+        closes: session.closes,
+      })),
+    ),
 }
 
 export default function HomePage() {

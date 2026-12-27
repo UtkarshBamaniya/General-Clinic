@@ -6,7 +6,13 @@ import { Container } from '@/components/container'
 import { Reveal } from '@/components/reveal'
 import { EmphasisText, sectionTitleClass } from '@/components/section-heading'
 import { SectionEyebrow } from '@/components/section-eyebrow'
-import { clinic, type OpeningDay } from '@/config/clinic'
+import {
+  clinic,
+  formatSession,
+  formatTime12Hour,
+  getDaySessions,
+  type OpeningDay,
+} from '@/config/clinic'
 import { cn } from '@/lib/utils'
 
 type OpenStatus = { open: boolean; label: string }
@@ -55,25 +61,35 @@ function getOpenStatus(now: ClinicTime, hours: OpeningDay[]): OpenStatus {
   const minutesNow = now.minutes
 
   for (const entry of hours) {
-    if (entry.day !== today || entry.closed || !entry.opens || !entry.closes) continue
-    if (minutesNow >= toMinutes(entry.opens) && minutesNow < toMinutes(entry.closes)) {
-      return { open: true, label: `Open now · closes at ${entry.closes}` }
+    if (entry.day !== today || entry.closed) continue
+    for (const session of getDaySessions(entry)) {
+      if (minutesNow >= toMinutes(session.opens) && minutesNow < toMinutes(session.closes)) {
+        return { open: true, label: `Open now · closes at ${formatTime12Hour(session.closes)}` }
+      }
     }
   }
 
   for (let offset = 0; offset < 7; offset += 1) {
     const day = (today + offset) % 7
     const entry = hours.find((item) => item.day === day)
-    if (!entry || entry.closed || !entry.opens) continue
+    const sessions = entry ? getDaySessions(entry) : []
+    if (!entry || entry.closed || sessions.length === 0) continue
 
     if (offset === 0) {
-      if (minutesNow < toMinutes(entry.opens)) {
-        return { open: false, label: `Closed · opens today at ${entry.opens}` }
+      const nextSession = sessions.find((session) => minutesNow < toMinutes(session.opens))
+      if (nextSession) {
+        return {
+          open: false,
+          label: `Closed · opens today at ${formatTime12Hour(nextSession.opens)}`,
+        }
       }
       continue
     }
 
-    return { open: false, label: `Closed · opens ${entry.label} at ${entry.opens}` }
+    return {
+      open: false,
+      label: `Closed · opens ${entry.label} at ${formatTime12Hour(sessions[0].opens)}`,
+    }
   }
 
   return { open: false, label: 'Closed' }
@@ -180,11 +196,26 @@ export function OpeningHours({ hours, timeZone }: { hours: OpeningDay[]; timeZon
                     </span>
                     <span
                       className={cn(
-                        'tabular-nums',
+                        'text-right tabular-nums',
                         entry.closed ? 'text-muted-foreground' : 'font-medium text-primary',
                       )}
                     >
-                      {entry.closed ? 'Closed' : `${entry.opens} – ${entry.closes}`}
+                      {entry.closed ? (
+                        'Closed'
+                      ) : (
+                        <span className="flex flex-col items-end gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+                          {getDaySessions(entry).map((session, index) => (
+                            <span key={`${session.opens}-${session.closes}`} className="whitespace-nowrap">
+                              {index > 0 ? (
+                                <span aria-hidden="true" className="mr-2 hidden text-muted-foreground sm:inline">
+                                  ·
+                                </span>
+                              ) : null}
+                              {formatSession(session)}
+                            </span>
+                          ))}
+                        </span>
+                      )}
                     </span>
                   </li>
                 )

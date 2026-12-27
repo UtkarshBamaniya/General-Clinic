@@ -40,16 +40,25 @@ export type HeadingText = {
   tail?: string
 }
 
+export type OpeningSession = {
+  /** 24-hour time, e.g. "09:00" */
+  opens: string
+  /** 24-hour time, e.g. "13:00" */
+  closes: string
+}
+
 export type OpeningDay = {
   /** JavaScript weekday number: 0 = Sunday, 1 = Monday … 6 = Saturday */
   day: number
   /** Full weekday name, used in labels and opening-hours structured data */
   label: string
   closed?: boolean
-  /** 24-hour time, e.g. "08:30" */
+  /** 24-hour time, e.g. "08:30" (used when `sessions` is omitted) */
   opens?: string
-  /** 24-hour time, e.g. "18:00" */
+  /** 24-hour time, e.g. "18:00" (used when `sessions` is omitted) */
   closes?: string
+  /** Optional multiple daily sessions, e.g. morning and evening hours */
+  sessions?: OpeningSession[]
 }
 
 export type IconItem = {
@@ -77,11 +86,11 @@ export type ImageItem = {
 
 export const clinic = {
   identity: {
-    name: 'Alder House',
-    descriptor: 'Clinic · General Practice',
-    fullName: 'Alder House Clinic',
+    name: 'Anu',
+    descriptor: 'Clinic · Homeopathic Practice',
+    fullName: 'Anu Clinic',
     logoInitial: 'A',
-    copyrightName: 'Alder House Clinic (placeholder)',
+    copyrightName: 'Anu Clinic',
     /** Small label shown next to the address in the top bar; leave empty to hide */
     topBarNotice: 'demonstration website',
     /** Notice shown in the footer; leave empty to hide */
@@ -99,16 +108,17 @@ export const clinic = {
     /** Public site origin used for canonical links, Open Graph URLs, sitemap and robots.txt. Replace with the live domain before launch. */
     siteUrl: 'https://alderhouseclinic.example',
     ogImage: '/og-image.jpg',
-    ogImageAlt: 'Alder House Clinic — calm, considered care for every stage of life.',
-    title: 'Alder House Clinic — General Physician Practice, Marylebone',
+    ogImageAlt: 'Anu Clinic — calm, considered care for every stage of life.',
+    title: 'Anu Clinic — Homeopathic Physician Practice, Vanakbara, Diu',
     description:
-      'A modern general physician clinic in Marylebone offering unhurried consultations, preventive health checks and continuity of care. A demonstration website built with placeholder clinic details.',
+      'A modern homeopathic physician clinic in Vanakbara, Diu offering unhurried consultations, preventive health checks and continuity of care.',
     keywords: [
-      'general physician clinic',
+      'homeopathic physician clinic',
       'private GP',
       'health checks',
       'preventive care',
-      'Marylebone clinic',
+      'Vanakbara clinic',
+      'Diu clinic',
       'primary care',
     ],
     locale: 'en_GB',
@@ -119,18 +129,18 @@ export const clinic = {
 
   doctor: {
     honorific: 'Dr.',
-    firstName: 'Helena',
-    lastName: 'Marsh',
+    firstName: 'Pareshkumar Chhagan',
+    lastName: 'Solanki',
     /** Specialisation and title, shown on the physician card and profile */
-    role: 'General Physician & Clinical Lead',
+    role: 'Homeopathic Physician · B.H.M.S.',
     credentials: [
-      'MBBS — Bachelor of Medicine & Surgery (sample)',
-      'MRCGP — General Practice (sample)',
-      '15+ years in primary care (sample)',
-      'Clinical interests: preventive health, chronic care',
+      'B.H.M.S. — Bachelor of Homoeopathic Medicine & Surgery',
+      'Council of Homoeopathic System of Medicine, Gujarat State',
+      'Registration No.: G-37547',
+      'Registration Date: 29-03-2025',
     ],
     introduction: [
-      'Dr. Marsh leads Alder House with a simple belief: good medicine begins with listening. With a background in general medicine and preventive care, she takes the time to understand the full picture before agreeing on a plan with you.',
+      'Dr. Solanki leads Anu Clinic with a simple belief: good medicine begins with listening. With a background in homeopathic medicine and preventive care, he takes the time to understand the full picture before agreeing on a plan with you.',
       'Consultations are unhurried and conversational. Whether you are managing a long-term condition, booking a routine health check or simply unsure whether something needs attention, you will leave with clear answers and practical next steps.',
     ],
     quote: 'My aim is simple: to listen properly, explain clearly, and treat promptly.',
@@ -140,46 +150,90 @@ export const clinic = {
 
   contact: {
     phone: {
-      display: '020 7946 0102',
+      display: '+91-7990133288',
       /** Used for the tel: link — international format without spaces */
-      href: 'tel:+442079460102',
+      href: 'tel:+917990133288',
     },
     whatsapp: {
       /** International format, digits only, no "+" — used to build wa.me links */
-      number: '447700900123',
-      display: '+44 7700 900123',
+      number: '917990133288',
+      display: '+91-7990133288',
       defaultMessage:
-        'Hello Alder House Clinic, I would like to book an appointment. Could you let me know your next available times?',
+        'Hello Anu Clinic, I would like to book an appointment. Could you let me know your next available times?',
     },
     email: 'hello@alderhouseclinic.example',
   },
 
   address: {
-    line1: '12 Marlowe Street',
-    line2: 'Marylebone',
-    city: 'London',
+    line1: '1902/2, Chadikawadi',
+    line2: 'Nagoa Road, Vanakbara',
+    city: 'Diu',
     state: '',
-    postcode: 'W1G 9XX',
-    country: 'United Kingdom',
+    postcode: '362570',
+    country: 'India',
     /** ISO country code used for structured data, e.g. GB, IN */
-    countryCode: 'GB',
+    countryCode: 'IN',
     /** Short location label shown in the top bar and hero */
-    areaLabel: 'Marylebone, London',
+    areaLabel: 'Vanakbara, Diu',
     /** Small note shown beneath the address; leave empty to hide */
-    note: 'Placeholder address',
-    mapEmbedUrl: 'https://www.google.com/maps?q=Marylebone%2C+London&z=15&output=embed',
-    mapIframeTitle: 'Google Map showing the placeholder clinic location in Marylebone, London',
-    mapBadge: 'Placeholder location · Marylebone, London',
-    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Marylebone%2C+London',
+    note: '',
+    mapEmbedUrl:
+      'https://www.google.com/maps?q=Chadikawadi%2C+Nagoa+Road%2C+Vanakbara%2C+Diu+362570&z=15&output=embed',
+    mapIframeTitle: 'Google Map showing Anu Clinic in Vanakbara, Diu',
+    mapBadge: 'Vanakbara, Diu',
+    directionsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Chadikawadi%2C+Nagoa+Road%2C+Vanakbara%2C+Diu+362570',
   },
 
   timings: [
-    { day: 1, label: 'Monday', opens: '08:30', closes: '18:00' },
-    { day: 2, label: 'Tuesday', opens: '08:30', closes: '18:00' },
-    { day: 3, label: 'Wednesday', opens: '08:30', closes: '18:00' },
-    { day: 4, label: 'Thursday', opens: '08:30', closes: '19:00' },
-    { day: 5, label: 'Friday', opens: '08:30', closes: '17:30' },
-    { day: 6, label: 'Saturday', opens: '09:00', closes: '13:00' },
+    {
+      day: 1,
+      label: 'Monday',
+      sessions: [
+        { opens: '09:00', closes: '13:00' },
+        { opens: '17:00', closes: '21:00' },
+      ],
+    },
+    {
+      day: 2,
+      label: 'Tuesday',
+      sessions: [
+        { opens: '09:00', closes: '13:00' },
+        { opens: '17:00', closes: '21:00' },
+      ],
+    },
+    {
+      day: 3,
+      label: 'Wednesday',
+      sessions: [
+        { opens: '09:00', closes: '13:00' },
+        { opens: '17:00', closes: '21:00' },
+      ],
+    },
+    {
+      day: 4,
+      label: 'Thursday',
+      sessions: [
+        { opens: '09:00', closes: '13:00' },
+        { opens: '17:00', closes: '21:00' },
+      ],
+    },
+    {
+      day: 5,
+      label: 'Friday',
+      sessions: [
+        { opens: '09:00', closes: '13:00' },
+        { opens: '17:00', closes: '21:00' },
+      ],
+    },
+    {
+      day: 6,
+      label: 'Saturday',
+      sessions: [
+        { opens: '09:00', closes: '13:00' },
+        { opens: '17:00', closes: '21:00' },
+      ],
+    },
     { day: 0, label: 'Sunday', closed: true },
   ] as OpeningDay[],
 
@@ -206,10 +260,10 @@ export const clinic = {
       tail: 'care for every stage of life.',
     } satisfies HeadingText,
     intro:
-      'Alder House is a modern general physician clinic led by Dr. Helena Marsh — offering unhurried consultations, preventive health checks and genuine continuity of care for adults and families.',
+      'Anu Clinic is a modern homeopathic physician clinic led by Dr. Pareshkumar Chhagan Solanki — offering unhurried consultations, preventive health checks and genuine continuity of care for adults and families.',
     image: {
       src: '/images/optimized/hero-doctor-1344.webp',
-      alt: 'Placeholder portrait of Dr. Helena Marsh, a general physician in a white coat with a stethoscope, standing in a bright consultation room.',
+      alt: 'Placeholder portrait of Dr. Pareshkumar Chhagan Solanki, a homeopathic physician in a white coat with a stethoscope, standing in a bright consultation room.',
       caption: 'Placeholder photograph & sample profile',
     },
     physicianCard: {
@@ -227,12 +281,12 @@ export const clinic = {
     {
       icon: ShieldCheck,
       title: 'Verified clinic details',
-      detail: 'Registered practice, No. 000-0000 (placeholder)',
+      detail: 'Registered practice · Reg. No. G-37547',
     },
     {
       icon: BadgeCheck,
       title: 'Qualified physician',
-      detail: 'General medicine · sample credentials',
+      detail: 'B.H.M.S. · Gujarat State Council',
     },
     {
       icon: ReceiptText,
@@ -250,16 +304,16 @@ export const clinic = {
     eyebrow: 'About the doctor',
     image: {
       src: '/images/optimized/doctor-profile-1344.webp',
-      alt: 'Placeholder photograph of Dr. Helena Marsh seated at her desk in a sunlit consultation room.',
+      alt: 'Placeholder photograph of Dr. Pareshkumar Chhagan Solanki seated at his desk in a sunlit consultation room.',
       caption: 'Placeholder photograph · Sample profile details',
     },
     profileLabel: 'Clinical lead',
     /** Appended to the doctor's role line in this section; leave empty to hide */
-    roleSuffix: ' · Sample profile',
+    roleSuffix: '',
     credentialsTitle: 'Qualifications & clinical interests',
-    credentialsBadge: 'Sample credentials',
+    credentialsBadge: 'Registered credentials',
     credentialsNote:
-      "Sample content for layout only. Replace with your physician's verified qualifications and registration details before launch.",
+      'Registered with the Council of Homoeopathic System of Medicine, Gujarat State (Reg. No. G-37547).',
     linkLabel: 'Explore our services',
   },
 
@@ -312,20 +366,20 @@ export const clinic = {
     ] as IconItem[],
     /** WhatsApp message for a service card; {service} is replaced with the lower-cased service title */
     bookingMessage:
-      'Hello Alder House Clinic, I would like to book a consultation about {service}. Could you let me know your next available times?',
+      'Hello Anu Clinic, I would like to book a consultation about {service}. Could you let me know your next available times?',
     ctaLabel: 'Book a consultation',
     outro: 'Not sure which service you need? Our team is happy to point you in the right direction.',
   },
 
   whyClinic: {
-    eyebrow: 'Why Alder House',
+    eyebrow: 'Why Anu Clinic',
     title: {
       lead: 'A different pace of',
       emphasis: 'primary care',
       tail: '.',
     } satisfies HeadingText,
     intro:
-      'We built Alder House around the things that make a real difference to patients: time, continuity and clarity.',
+      'We built Anu Clinic around the things that make a real difference to patients: time, continuity and clarity.',
     items: [
       {
         icon: Clock,
@@ -350,7 +404,7 @@ export const clinic = {
     ] as IconItem[],
     image: {
       src: '/images/optimized/doctor-consult-1344.webp',
-      alt: 'Placeholder photograph of Dr. Helena Marsh listening attentively to a patient across a consultation desk.',
+      alt: 'Placeholder photograph of Dr. Pareshkumar Chhagan Solanki listening attentively to a patient across a consultation desk.',
       caption: "Placeholder photograph — replace with your clinic's own imagery",
     },
     imageBadge: {
@@ -367,7 +421,7 @@ export const clinic = {
       tail: 'designed.',
     } satisfies HeadingText,
     intro:
-      'Light-filled rooms, comfortable seating and step-free access — every detail at Alder House is considered to help you feel settled from the moment you arrive.',
+      'Light-filled rooms, comfortable seating and step-free access — every detail at Anu Clinic is considered to help you feel settled from the moment you arrive.',
     items: [
       {
         icon: Armchair,
@@ -408,7 +462,7 @@ export const clinic = {
     eyebrow: 'Gallery',
     title: {
       lead: 'A look inside',
-      emphasis: 'Alder House',
+      emphasis: 'Anu Clinic',
       tail: '.',
     } satisfies HeadingText,
     intro:
@@ -417,7 +471,7 @@ export const clinic = {
       {
         src: '/images/optimized/gallery-exterior-1344.webp',
         alt: 'Placeholder photograph of the clinic entrance — an ivory Georgian townhouse with a deep navy front door and clipped topiary in teal planters.',
-        caption: 'The entrance on Marlowe Street',
+        caption: 'The entrance on Nagoa Road',
       },
       {
         src: '/images/optimized/gallery-reception-1344.webp',
@@ -494,28 +548,28 @@ export const clinic = {
     receptionNote: 'Reception answers calls during opening hours.',
     afterHoursNote:
       'Outside opening hours, contact your local urgent care service. For emergencies, call 999 or go to your nearest A&E.',
-    cardTitle: 'This week at Alder House',
-    footnote: 'Opening hours are placeholder information. Bank holiday hours may differ.',
+    cardTitle: 'This week at Anu Clinic',
+    footnote: 'Morning 9:00 am – 1:00 pm · Evening 5:00 pm – 9:00 pm.',
     /** IANA time zone used to work out the live open/closed status for every visitor */
-    timeZone: 'Europe/London',
+    timeZone: 'Asia/Kolkata',
     /** Short summary shown in the top bar — keep consistent with `timings` above */
-    summary: 'Open Mon–Sat',
+    summary: 'Mon–Sat · 9am–1pm, 5pm–9pm',
     /** Summary shown at the bottom of the mobile menu — keep consistent with `timings` above */
-    summaryMobile: 'Mon–Sat · Hours vary by day',
+    summaryMobile: 'Mon–Sat · 9am–1pm & 5pm–9pm',
   },
 
   location: {
     eyebrow: 'Finding us',
     title: {
       lead: 'Visit',
-      emphasis: 'Alder House',
+      emphasis: 'Anu Clinic',
       tail: '.',
     } satisfies HeadingText,
     intro:
-      'The clinic sits on a quiet street in Marylebone, a short walk from Baker Street and Marylebone stations. The map and address below are placeholders.',
+      'The clinic is located at Chadikawadi on Nagoa Road in Vanakbara, Diu.',
     gettingHere: {
       primary: 'Street parking nearby · Step-free entrance',
-      secondary: 'Baker Street & Marylebone stations, 6 min walk (placeholder)',
+      secondary: 'Nagoa Road, Vanakbara, Diu — 362570',
     },
     directionsLabel: 'Get directions',
   },
@@ -536,7 +590,7 @@ export const clinic = {
       body: 'Call 999 or go to your nearest A&E. This form is for non-urgent enquiries only.',
     },
     /** First line of the prefilled WhatsApp message sent from the form */
-    messageHeading: 'Hello Alder House Clinic, I would like to request an appointment.',
+    messageHeading: 'Hello Anu Clinic, I would like to request an appointment.',
     reasons: [
       'New patient appointment',
       'Existing patient appointment',
@@ -546,15 +600,14 @@ export const clinic = {
     ],
     preferredTimes: [
       'No preference',
-      'Weekday morning',
-      'Weekday afternoon',
-      'Saturday morning',
+      'Morning (9am – 1pm)',
+      'Evening (5pm – 9pm)',
     ],
   },
 
   footer: {
     description:
-      'A modern general physician clinic in Marylebone, offering unhurried consultations, preventive care and genuine continuity for adults and families.',
+      'A modern homeopathic physician clinic in Vanakbara, Diu, offering unhurried consultations, preventive care and genuine continuity for adults and families.',
     disclaimer:
       'This website is for general information and is not a substitute for professional medical advice. Always seek the advice of a qualified clinician about a medical condition. In an emergency, call 999 or go to your nearest A&E.',
   },
@@ -591,23 +644,44 @@ export function serviceWhatsappHref(serviceTitle: string) {
   return whatsappHref(clinic.services.bookingMessage.replace('{service}', serviceTitle.toLowerCase()))
 }
 
+export function getDaySessions(entry: OpeningDay): OpeningSession[] {
+  if (entry.closed) return []
+  if (entry.sessions && entry.sessions.length > 0) return entry.sessions
+  if (entry.opens && entry.closes) return [{ opens: entry.opens, closes: entry.closes }]
+  return []
+}
+
+export function formatTime12Hour(time: string) {
+  const [rawHours, rawMinutes] = time.split(':').map(Number)
+  const period = rawHours >= 12 ? 'pm' : 'am'
+  const hours = rawHours % 12 || 12
+  return `${hours}:${String(rawMinutes).padStart(2, '0')} ${period}`
+}
+
+export function formatSession(session: OpeningSession) {
+  return `${formatTime12Hour(session.opens)} – ${formatTime12Hour(session.closes)}`
+}
+
 const weekdayOrder = [1, 2, 3, 4, 5, 6, 0]
 
-/** Opening hours grouped by consecutive days with identical times, e.g. "Mon – Wed · 08:30 – 18:00" */
-export const footerHours: { label: string; value: string }[] = (() => {
+/** Opening hours grouped by consecutive days with identical times, e.g. "Mon – Sat" */
+export const footerHours: { label: string; values: string[] }[] = (() => {
   const ordered = [...clinic.timings].sort(
     (a, b) => weekdayOrder.indexOf(a.day) - weekdayOrder.indexOf(b.day),
   )
   const groups: OpeningDay[][] = []
 
+  const signature = (entry: OpeningDay) => {
+    if (entry.closed) return 'closed'
+    return getDaySessions(entry)
+      .map((session) => `${session.opens}-${session.closes}`)
+      .join('|')
+  }
+
   for (const entry of ordered) {
     const currentGroup = groups[groups.length - 1]
     const previous = currentGroup?.[currentGroup.length - 1]
-    const sameHours =
-      previous !== undefined &&
-      Boolean(previous.closed) === Boolean(entry.closed) &&
-      previous.opens === entry.opens &&
-      previous.closes === entry.closes
+    const sameHours = previous !== undefined && signature(previous) === signature(entry)
 
     if (sameHours && currentGroup) currentGroup.push(entry)
     else groups.push([entry])
@@ -618,7 +692,8 @@ export const footerHours: { label: string; value: string }[] = (() => {
     const last = group[group.length - 1]
     const label =
       group.length === 1 ? first.label : `${first.label.slice(0, 3)} – ${last.label.slice(0, 3)}`
-    const value = first.closed ? 'Closed' : `${first.opens} – ${first.closes}`
-    return { label, value }
+    const sessions = getDaySessions(first)
+    const values = first.closed || sessions.length === 0 ? ['Closed'] : sessions.map(formatSession)
+    return { label, values }
   })
 })()

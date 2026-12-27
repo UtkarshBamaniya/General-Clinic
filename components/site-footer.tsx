@@ -130,7 +130,11 @@ export function SiteFooter() {
               >
                 <dt className="whitespace-nowrap">{row.label}</dt>
                 <dd className="whitespace-nowrap text-right tabular-nums text-primary-foreground/90">
-                  {row.value}
+                  {row.values.map((value) => (
+                    <span key={value} className="block">
+                      {value}
+                    </span>
+                  ))}
                 </dd>
               </div>
             ))}
